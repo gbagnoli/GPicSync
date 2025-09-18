@@ -1,0 +1,27 @@
+[project]
+name = "gpicsync"
+version = "0.1.0"
+description = "modern commandline only fork of https://github.com/FrancoisSchnell/GPicSync"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["pytz"]
+
+[project.scripts]
+gpicsync = "gpicsync:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "pylint",
+    "mypy",
+]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+gpicsync = { path = ".", editable = true }
